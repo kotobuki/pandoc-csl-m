@@ -84,7 +84,7 @@ ZoteroとBetter BibTeXを使っている場合は、**「Better CSL JSON」形�
 - 引用しない文献を目録に載せるときは、`nocite` を使います（`nocite: '@*'` で全件）。
 - 注方式のスタイルでは、注番号が自動で付きます。欧文の `.` と `,` は注番号の前に、和文の「。」と「、」は後に置きます。欧文の句読点を動かさないときは、`notes-after-punctuation: false` を指定します。
 
-[`sample.qmd`](sample.qmd) は、架空の文献データ [`refs.json`](refs.json) を使う例です。スタイルのファイルを同じフォルダーに置くと変換できます。
+架空の文献データ [`refs.json`](refs.json) を使う例として、Quarto用の [`sample.qmd`](sample.qmd) と、Pandoc用の [`sample.md`](sample.md) があります。スタイルのファイルを同じフォルダーに置くと変換できます。`@tbl-example` のような図表の参照はQuartoの機能なので、Pandoc単体では変換されません。
 
 ## 確認した範囲
 
@@ -92,7 +92,7 @@ ZoteroとBetter BibTeXを使っている場合は、**「Better CSL JSON」形�
 - Quarto 1.12.4でのHTML、Word、Typst（PDF）への変換
 - Pandoc 3.15での引用、注、目録の出力
 
-以上を、Linux、macOS、Windowsの自動テストで確かめています。文献はすべて架空のもので、実際のZoteroから書き出したデータでは、まだ確認していません。
+以上を、Linux、macOS、Windowsの自動テストで確かめています。文献はすべて架空のものです。そのうち6件は、Zoteroに取り込み、Better BibTeXの「Better CSL JSON」で書き出したデータでも、出力が変わらないことを確かめました。
 
 ## 限界
 

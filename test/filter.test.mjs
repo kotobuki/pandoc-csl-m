@@ -19,7 +19,7 @@ const has = (cmd) => !spawnSync(cmd, ['--version']).error
 const dir = mkdtempSync(path.join(tmpdir(), 'csl-m 日本語 '))
 process.on('exit', () => rmSync(dir, { recursive: true, force: true }))
 copy(path.join(root, '_extensions'), path.join(dir, '_extensions'))
-for (const f of ['refs.json', 'sample.qmd']) copy(path.join(root, f), path.join(dir, f))
+for (const f of ['refs.json', 'sample.md']) copy(path.join(root, f), path.join(dir, f))
 copy(path.join(fx, 'styles'), dir)
 writeFileSync(path.join(dir, 'refs.bib'), `@book{alba, langid={japanese}, author={アルバ, マリア}, title={架空の庭}, date={2021}, note={name-kana: アルバ || マリア
 Original Title: Il giardino immaginario
@@ -50,6 +50,21 @@ for (const f of readdirSync(path.join(fx, 'expected'))) {
     assert.deepEqual(engine({ style: style(name), files: [all], clusters }).texts.map(clean), json(path.join(fx, 'expected', f)).citations)
   })
 }
+
+// Zoteroに refs.json を取り込み、Better CSL JSON で書き出したもの。項目の持ち方が変わっても、出力は同じになる
+test('Zoteroから書き出したデータでも、出力が変わらない', () => {
+  const exported = path.join(fx, 'better-csl-json.json')
+  const title = new Map(json(exported).map((i) => [i.title.toLowerCase(), i.id]))
+  const ids = json(path.join(root, 'refs.json')).map((i) => [i.id, title.get(i.title.toLowerCase())])
+  assert.ok(ids.every(([, id]) => id))
+  for (const f of readdirSync(path.join(fx, 'styles'))) {
+    const [a, b] = ['refs.json', exported].map((file, n) => {
+      const r = engine({ style: path.join(fx, 'styles', f), files: [path.resolve(root, file)], nocite: ['*'], clusters: [...ids, ...ids].map((p) => [{ id: p[n], prefix: '', suffix: ', 10', mode: 'NormalCitation' }]) })
+      return [...r.texts, ...r.entries.map((e) => e.html)].map(clean)
+    })
+    assert.deepEqual(b, a, f)
+  }
+})
 
 const pandoc = (text, meta = {}) => {
   const args = ['-f', 'markdown', '-t', 'plain', '--wrap=none', '-L', LUA]
@@ -93,4 +108,9 @@ test('Pandoc: 文献データにないキーを知らせる', { skip: skipP }, (
 test('Pandoc: 設定が足りないときと、対応していない形式は止まる', { skip: skipP }, () => {
   assert.notEqual(pandoc('[@a]', { bibliography: '' }).code, 0)
   assert.match(pandoc('[@a]', { bibliography: 'x.yaml' }).err, /対応していない形式/)
+})
+test('Pandoc: sample.md を警告なしで変換する', { skip: skipP }, () => {
+  const { out, err } = pandoc(readFileSync(path.join(dir, 'sample.md'), 'utf8'))
+  assert.equal(err, '')
+  assert.match(out, /（青木 2020, 10）[\s\S]*アルバ，マリア/)
 })

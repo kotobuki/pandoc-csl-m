@@ -16,4 +16,4 @@ https://creativecommons.org/licenses/by-sa/3.0/
 
 - `_extensions/csl-m/locales-*.xml`：[CSLプロジェクトのロケール](https://github.com/citation-style-language/locales)（無改変）。作成者は各ファイルにあります
 - `test/fixtures/`：[和欧混在スタイル集](https://github.com/kotobuki/csl-ja-mixed) v0.3.0のスタイル、テスト用の文献、期待値（テスト専用）。スタイルは、CSLプロジェクトのスタイルを Shigeru Kobayashi が改変した非公式版です。元の作成者は各ファイルにあります
-- `refs.json`：上のテスト用の文献から抜き出し、キーを変えたもの
+- `refs.json` と `test/fixtures/better-csl-json.json`：上のテスト用の文献から抜き出し、キーを変えたもの

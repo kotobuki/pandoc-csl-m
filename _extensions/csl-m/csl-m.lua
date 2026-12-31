@@ -80,7 +80,10 @@ function Pandoc(doc)
   if not ok then error('[csl-m] 引用エンジンを実行できませんでした（' .. cmd .. '）。Pandoc単体で使うときはNode.jsが必要です。\n' .. tostring(raw)) end
   local out = pandoc.json.decode(raw, false)
   for _, w in ipairs(out.warnings) do io.stderr:write('[csl-m] ' .. w .. '\n') end
-  for _, id in ipairs(out.missing) do io.stderr:write('[csl-m] 文献データにないキー: ' .. id .. '\n') end
+  for _, id in ipairs(out.missing) do 
+    local hint = id:match('^%l+%-') and ({ tbl = 1, fig = 1, sec = 1, eq = 1, lst = 1 })[id:match('^%l+')] and '（Quartoの図表などの参照なら、Pandoc単体では変換されません）' or ''
+    io.stderr:write('[csl-m] 文献データにないキー: ' .. id .. hint .. '\n')
+  end
 
   local n = 0
   local function replace(in_note)

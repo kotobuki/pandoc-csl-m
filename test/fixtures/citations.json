@@ -1,0 +1,38 @@
+{
+  "readme": [
+    [{"id": "雑誌論文"}],
+    [{"id": "訳書・叢書", "locator": "45", "label": "page"}],
+    [{"id": "雑誌論文", "locator": "3", "label": "chapter"}],
+    [{"id": "雑誌論文", "locator": "第3章第5節", "label": "chapter"}],
+    [{"id": "欧文の訳書", "locator": "45", "label": "page"}],
+    [{"id": "訳書・叢書"}, {"id": "欧文の書籍"}, {"id": "雑誌論文", "locator": "10", "label": "page"}],
+    [{"id": "訳された論文", "locator": "150", "label": "page"}],
+    [{"id": "訳された論文", "locator": "151", "label": "page"}]
+  ],
+  "edge": [
+    [{"id": "欧文の書籍"}, {"id": "雑誌論文"}],
+    [{"id": "雑誌論文", "locator": "12-15", "label": "page"}],
+    [{"id": "雑誌論文", "locator": "3-5", "label": "chapter"}],
+    [{"id": "雑誌論文", "locator": "5", "label": "section"}],
+    [{"id": "雑誌論文", "locator": "2", "label": "part"}],
+    [{"id": "雑誌論文", "locator": "1", "label": "figure"}],
+    [{"id": "雑誌論文", "locator": "序章", "label": "chapter"}],
+    [{"id": "同年a"}, {"id": "同年b"}],
+    [{"id": "4人"}],
+    [{"id": "編著"}],
+    [{"id": "著者なし"}],
+    [{"id": "年なし"}],
+    [{"id": "欧文の書籍", "locator": "3", "label": "chapter"}],
+    [{"id": "雑誌論文", "locator": "5", "label": "page", "suppress-author": true}],
+    [{"id": "訳者3人の訳書"}],
+    [{"id": "訳者3人の訳書", "locator": "20", "label": "page"}, {"id": "欧文の雑誌論文"}],
+    [{"id": "編著3人"}],
+    [{"id": "カナ2人と引用符"}],
+    [{"id": "カナの編者"}],
+    [{"id": "訳された章", "locator": "12", "label": "page"}],
+    [{"id": "監訳"}],
+    [{"id": "学位論文"}, {"id": "ウェブページ"}, {"id": "書籍の章"}],
+    [{"id": "新聞"}],
+    [{"id": "監修"}]
+  ]
+}

@@ -1,0 +1,8 @@
+node_modules/
+.quarto/
+*_files/
+/sample.docx
+/sample.html
+/sample.pdf
+/sample.typ
+/sandbox/

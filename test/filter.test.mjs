@@ -1,10 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { readFileSync, readdirSync, writeFileSync, mkdtempSync, cpSync, rmSync } from 'node:fs'
+import { readFileSync, readdirSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { copy } from './copy.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const fx = path.join(root, 'test', 'fixtures')
@@ -17,9 +18,9 @@ const has = (cmd) => !spawnSync(cmd, ['--version']).error
 
 const dir = mkdtempSync(path.join(tmpdir(), 'csl-m 日本語 '))
 process.on('exit', () => rmSync(dir, { recursive: true, force: true }))
-cpSync(path.join(root, '_extensions'), path.join(dir, '_extensions'), { recursive: true })
-for (const f of ['refs.json', 'sample.qmd']) cpSync(path.join(root, f), path.join(dir, f))
-cpSync(path.join(fx, 'styles'), dir, { recursive: true })
+copy(path.join(root, '_extensions'), path.join(dir, '_extensions'))
+for (const f of ['refs.json', 'sample.qmd']) copy(path.join(root, f), path.join(dir, f))
+copy(path.join(fx, 'styles'), dir)
 writeFileSync(path.join(dir, 'refs.bib'), `@book{alba, langid={japanese}, author={アルバ, マリア}, title={架空の庭}, date={2021}, note={name-kana: アルバ || マリア
 Original Title: Il giardino immaginario
 Original Date: 2018}}

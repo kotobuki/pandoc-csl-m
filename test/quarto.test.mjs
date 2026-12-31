@@ -2,10 +2,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync, spawn, spawnSync } from 'node:child_process'
-import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { copy } from './copy.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const PANDOC = process.env.PANDOC || 'pandoc'
@@ -23,8 +24,8 @@ test('Quarto', { skip, concurrency: true }, async (t) => {
   await Promise.all(['html', 'docx', 'typst'].map((to) => t.test(`例文を${to}に変換する`, async () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'csl-m 日本語 '))
     try {
-      for (const f of ['_extensions', 'refs.json', 'sample.qmd']) cpSync(path.join(root, f), path.join(dir, f), { recursive: true })
-      cpSync(path.join(root, 'test/fixtures/styles'), dir, { recursive: true })
+      for (const f of ['_extensions', 'refs.json', 'sample.qmd']) copy(path.join(root, f), path.join(dir, f))
+      copy(path.join(root, 'test/fixtures/styles'), dir)
       const { code, log } = await run(['render', 'sample.qmd', '--to', to, ...(to === 'typst' ? ['-M', 'keep-typ:true'] : [])], dir)
       assert.equal(code, 0, log)
       const file = path.join(dir, `sample.${to === 'typst' ? 'typ' : to}`)

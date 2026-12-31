@@ -52,7 +52,7 @@ CiteprocParseError: Multiple layout elements present in citation
 
 ## Pandocで使う
 
-[Node.js](https://nodejs.org/) 20以降が必要です。このリポジトリの `_extensions` フォルダーを原稿と同じ場所に置き、次のように実行します。
+[Node.js](https://nodejs.org/) 20以降が必要です。[リリース](https://github.com/kotobuki/pandoc-csl-m/releases/latest)のZIPを展開し、中の `_extensions` フォルダーを原稿と同じ場所に置いて、次のように実行します。
 
 ```sh
 pandoc 原稿.md -L _extensions/csl-m/csl-m.lua -o 原稿.docx

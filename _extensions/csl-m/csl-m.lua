@@ -53,7 +53,9 @@ function Pandoc(doc)
   for _, f in ipairs(files) do
     if f:match('%.json$') then input.files:insert(f) else
       if not f:match('%.bib$') and not f:match('%.bibtex$') then error('[csl-m] 対応していない形式です（.json か .bib を指定してください）: ' .. f) end
-      local h = assert(io.open(f, 'r')); local text = h:read('a'); h:close()
+      local text
+      if pandoc.system.read_file then text = pandoc.system.read_file(f) -- Windowsで日本語を含むパスも読める
+      else local h = assert(io.open(f, 'r')); text = h:read('a'); h:close() end
       local bib = pandoc.read(text, f:match('%.bibtex$') and 'bibtex' or 'biblatex')
       input.bibItems:extend(pandoc.json.decode(pandoc.write(bib, 'csljson'), false))
     end

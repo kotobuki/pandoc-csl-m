@@ -92,11 +92,14 @@ ZoteroとBetter BibTeXを使っている場合は、**「Better CSL JSON」形�
 - Quarto 1.12.4でのHTML、Word、Typst（PDF）への変換
 - Pandoc 3.15での引用、注、目録の出力
 
+以上を、Linux、macOS、Windowsの自動テストで確かめています。文献はすべて架空のもので、実際のZoteroから書き出したデータでは、まだ確認していません。
+
 ## 限界
 
 - HTMLで、引用から目録の項目へのリンクと、引用に重ねたときの書誌の表示は出ません。
 - Quartoの `book` と `website`、LaTeX経由のPDFでは確認していません。
 - 「編」「ほか」などの用語集（ロケール）は、日本語と英語だけを同梱しています。ほかの言語のスタイルを使うときは、[CSLプロジェクトのロケール](https://github.com/citation-style-language/locales)から該当する `locales-*.xml` を `_extensions/csl-m/` に置いてください。日本語以外のCSL-Mスタイルでは確認していません。
+- WindowsのQuartoでは、Windowsの言語設定で表せない文字がフォルダー名にあると変換できません。英語版のWindowsで、日本語を含むフォルダーに置いたときに確認しました。日本語版のWindowsでは確認していません。エラーになるときは、英数字だけのフォルダーに置いてください。
 - 文献データは `.json`（CSL JSON）と `.bib` だけに対応します。
 
 ## 不具合の報告

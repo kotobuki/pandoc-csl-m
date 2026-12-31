@@ -22,7 +22,8 @@ const run = (args, cwd) => new Promise((resolve, reject) => {
 })
 test('Quarto', { skip, concurrency: true }, async (t) => {
   await Promise.all(['html', 'docx', 'typst'].map((to) => t.test(`例文を${to}に変換する`, async () => {
-    const dir = mkdtempSync(path.join(tmpdir(), 'csl-m 日本語 '))
+    // Windowsの言語設定で表せない文字がパスにあると、Quarto自体がLuaの拡張を読み込めない
+    const dir = mkdtempSync(path.join(tmpdir(), shell ? 'csl-m ' : 'csl-m 日本語 '))
     try {
       for (const f of ['_extensions', 'refs.json', 'sample.qmd']) copy(path.join(root, f), path.join(dir, f))
       copy(path.join(root, 'test/fixtures/styles'), dir)

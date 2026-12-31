@@ -57,7 +57,7 @@ const pandoc = (text, meta = {}) => {
   const env = { ...process.env }
   delete env.QUARTO_DENO
   const r = spawnSync(PANDOC, args, { cwd: dir, input: text, encoding: 'utf8', env })
-  return { out: r.stdout, err: r.stderr, code: r.status }
+  return { out: r.stdout.replaceAll('\r\n', '\n'), err: r.stderr, code: r.status }
 }
 const skipP = !has(PANDOC) && 'pandocがない'
 test('Pandoc: 本文中の引用、引用箇所、脚注の中の引用', { skip: skipP }, () => {

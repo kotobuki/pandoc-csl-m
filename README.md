@@ -106,7 +106,7 @@ ZoteroとBetter BibTeXを使っている場合は、**「Better CSL JSON」形�
 
 ## 不具合の報告
 
-[Issues](https://github.com/kotobuki/pandoc-csl-m/issues)に、使ったソフトの版、スタイル名、引用の書き方、該当する文献データ1件（公開できるもの）を添えてください。スタイルの書式についての意見は、[和欧混在スタイル集のIssues](https://github.com/kotobuki/csl-ja-mixed/issues)へお願いします。
+[Issues](https://github.com/kotobuki/pandoc-csl-m/issues)に、使ったソフトの版、スタイル名、引用の書き方、該当する文献データ1件（公開できるもの）を添えてください。スタイルの書式についての意見は、[和欧混在スタイル集のDiscussions](https://github.com/kotobuki/csl-ja-mixed/discussions)へお願いします。
 
 ## ライセンス
 
